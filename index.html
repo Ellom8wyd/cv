@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasan Arin Yurtsever - Developer & Creator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #FF9F1C;
+            --dark-orange: #E85D04;
+            --light-orange: #FFB703;
+            --beige-light: #F5EBE0;
+            --beige-warm: #E8D5C4;
+            --beige-dark: #D4A574;
+            --text-dark: #2D2D2D;
+            --text-light: #4A4A4A;
+            --accent-gold: #D4A574;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #F5EBE0 0%, #FFF5E6 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(245, 235, 224, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            box-shadow: var(--shadow-light);
+            z-index: 100;
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--primary-orange);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover:after {
+            width: 100%;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--dark-orange), var(--primary-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero .tagline {
+            font-size: 1rem;
+            color: var(--beige-dark);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 159, 28, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-orange);
+            border: 2px solid var(--primary-orange);
+        }
+
+        .btn-secondary:hover {
+            background: var(--beige-light);
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section.alt-bg {
+            background: linear-gradient(135deg, rgba(255, 159, 28, 0.05), rgba(232, 93, 4, 0.03));
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-orange);
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        section h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--dark-orange));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-orange);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 159, 28, 0.1), transparent);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(255, 159, 28, 0.15);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            color: var(--dark-orange);
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card .role {
+            color: var(--primary-orange);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card ul {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card li {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .card li:before {
+            content: '▸';
+            color: var(--primary-orange);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .skill-group {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .skill-group:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 159, 28, 0.2);
+        }
+
+        .skill-group h3 {
+            color: var(--dark-orange);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .skill-icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--light-orange));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .skill-group ul {
+            list-style: none;
+        }
+
+        .skill-group li {
+            padding: 0.6rem 0;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .skill-group li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-orange);
+            font-weight: bold;
+        }
+
+        .achievements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 3px solid var(--primary-orange);
+        }
+
+        .achievement:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 159, 28, 0.2);
+        }
+
+        .achievement-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .achievement h3 {
+            color: var(--dark-orange);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .achievement p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 25px rgba(255, 159, 28, 0.15);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .contact-item a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--primary-orange);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--text-dark), #3D3D3D);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card, .skill-group, .achievement, .contact-item {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">Hasan Arın Yurtsever</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Hasan Arin Yurtsever</h1>
+        <p class="subtitle">Web Developer • Writer</p>
+        <p class="tagline">I've worked in freelance development, and creative writing. I enjoy turning ideas into products or stories.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+            <a href="#experience" class="btn btn-secondary">View My Work</a>
+        </div>
+    </section>
+
+
+    <section id="about" class="alt-bg">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="experience-grid">
+                <div class="card">
+                    <div class="role">Current Student</div>
+                    <h3>Bilnet Okulları</h3>
+                    <ul>
+                        <li>7th Grade Student</li>
+                        <li>Bilnet Okulları Bornova Kampüsü</li>
+                        <li>Based in İzmir, Turkey</li>
+                        <li>From Trabzon originally</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="role">Facts</div>
+                    <h3>Who I Am</h3>
+                    <ul>
+                        <li>I have taught myself python and web development</li>
+                        <li>In python I specialize in machine learning and LLMs</li>
+                        <li>Experience with freelance client work</li>
+                        <li>I am a competitive mathematician and programmer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-grid">
+                <div class="card">
+                    <div class="role">Freelancer</div>
+                    <h3>Fiverr</h3>
+                    <ul>
+                        <li>25+ completed client projects</li>
+                        <li>30+ active clients</li>
+                        <li>20+ independent projects</li>
+                        <li>4.3/5 average rating</li>
+                        <li>Services: programming, web dev, creative projects</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="role">Content Creator</div>
+                    <h3>Horror Writer & ARG Developer</h3>
+                    <ul>
+                        <li>Specialization: Horror fiction</li>
+                        <li>Project with over 20,000 participants</li>
+                        <li>Collaborated with Goblinhan Yıkan and Juadis</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="role">Developer</div>
+                    <h3>Technical Projects</h3>
+                    <ul>
+                        <li>Machine learning algorithms in Python</li>
+                        <li>Large Language Model implementations</li>
+                        <li>Full stack web development</li>
+                        <li>React based applications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="alt-bg">
+        <div class="container">
+            <h2>Skills & Expertise</h2>
+            <div class="skills-container">
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>Machine Learning & AI</li>
+                        <li>Large Language Models</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Web Development</h3>
+                    <ul>
+                        <li>React Framework</li>
+                        <li>Full Stack Development</li>
+                        <li>Responsive Design</li>
+                        <li>Modern Web Tools</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Creative</h3>
+                    <ul>
+                        <li>Horror Fiction Writing</li>
+                        <li>Narrative Design</li>
+                        <li>ARG Development</li>
+                        <li>Story Creation</li>
+                        <li>Content Creation</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Problem Solving</h3>
+                    <ul>
+                        <li>Mathematics Olympiad</li>
+                        <li>Informatics Olympiad</li>
+                        <li>Competitive Programming</li>
+                        <li>Algorithm Design</li>
+                        <li>Logic and Analysis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements">
+        <div class="container">
+            <h2>Achievements</h2>
+            <div class="achievements">
+                <div class="achievement">
+                    <h3>Medals</h3>
+                    <p>Multiple medals in Turkish Mathematical Olympiad competitions.</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">🎯</div>
+                    <h3>TUBITAK 2202</h3>
+                    <p>Progressed to 3rd stage of national competition. Qualified for National Team Selection Exam, top tier achievement in science and technology.</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">👥</div>
+                    <h3>Viral Project</h3>
+                    <p>Co created ARG project with 20000+ participants.</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">⭐</div>
+                    <h3>Freelance Success</h3>
+                    <p>4.3/5 rating across 30+ clients with 25+ completed projects.</p>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">📚</div>
+                    <h3>Published Writer</h3>
+                    <p>Online published horror fiction with growing audience engagement .</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="alt-bg">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <div class="contact-content">
+                <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 2rem;">Let's connect! Whether you have a project in mind, want to collaborate, or just want to chat about technology and creativity.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <a href="mailto:yhasanarin@gmail.com">**********@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <a href="tel:+">+90 5** *** *** ***</a>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <span>İzmir, Turkey</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>   
+        <p>❤❤❤</p>
+    </footer>
+</body>
+</html>
